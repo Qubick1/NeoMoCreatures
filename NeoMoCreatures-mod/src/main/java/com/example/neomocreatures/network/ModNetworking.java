@@ -31,11 +31,11 @@ public class ModNetworking {
         PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToClient(OpenNamingScreenPayload.TYPE, OpenNamingScreenPayload.STREAM_CODEC,
-                ClientPayloadHandlers::openNamingScreen);
+                (payload, context) -> ClientPayloadHandlers.openNamingScreen(payload, context));
         registrar.playToServer(SetPetNamePayload.TYPE, SetPetNamePayload.STREAM_CODEC,
                 ModNetworking::handleSetPetName);
         registrar.playToClient(OpenPlayerInventoryPayload.TYPE, OpenPlayerInventoryPayload.STREAM_CODEC,
-                ClientPayloadHandlers::openPlayerInventory);
+                (payload, context) -> ClientPayloadHandlers.openPlayerInventory(payload, context));
         registrar.playToServer(DescendInputPayload.TYPE, DescendInputPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
                     if (context.player().getVehicle() instanceof DescendingMount mount) {
