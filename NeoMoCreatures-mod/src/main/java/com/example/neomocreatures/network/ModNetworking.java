@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
- * Registers every mod packet. Client-bound handlers live in ClientPayloadHandlers;
+ * R egisters every mod packet. Client-bound handlers live in ClientPayloadHandlers;
  * server-bound handlers are below.
  */
 public class ModNetworking {
